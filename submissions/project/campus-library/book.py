@@ -1,6 +1,5 @@
 from item import Item
 
-
 class Book(Item):
     def __init__(self, title, author, copies=1):
         super().__init__(title, author)
@@ -20,7 +19,7 @@ class Book(Item):
         self._copies += 1
 
     def describe(self):
-        return f"{self.title} by {self.author} ({self.available} available)"
+        return f"{self.title} by {self.author} ({self._copies} available)"
 
     def loan_days(self):
         return 14
@@ -29,3 +28,6 @@ class Book(Item):
     def from_line(cls, line):
         title, author, copies = line.split(";")
         return cls(title, author, int(copies))
+
+    def __repr__(self):
+        return f"Book({self.title!r}, {self.author!r}, {self._copies})"

@@ -13,9 +13,16 @@ class Library:
         return None
 
     def report(self):
-        lines = [self.name + ":"]
+        result = [self.name + ":"]
         for item in self.items:
-            lines.append(
-                f"- {item.describe()}, {item.loan_days()} days"
-            )
-        return "\n".join(lines)
+            result.append(f"- {item.describe()}, {item.loan_days()} days")
+        return "\n".join(result)
+
+    def __len__(self):
+        return len(self.items)
+
+    def __contains__(self, title):
+        return any(item.title == title for item in self.items)
+
+    def __iter__(self):
+        return iter(self.items)
