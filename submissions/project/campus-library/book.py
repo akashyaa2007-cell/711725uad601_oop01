@@ -1,5 +1,6 @@
 from item import Item
 
+
 class Book(Item):
     def __init__(self, title, author, copies=1):
         super().__init__(title, author)

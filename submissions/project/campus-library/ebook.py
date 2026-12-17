@@ -1,5 +1,6 @@
 from book import Book
 
+
 class EBook(Book):
     def __init__(self, title, author, size_mb):
         super().__init__(title, author, 1)
